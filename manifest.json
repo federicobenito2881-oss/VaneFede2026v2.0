@@ -1,0 +1,18 @@
+{
+  "name": "Vane & Fede — Nuestra Aventura",
+  "short_name": "Vane & Fede",
+  "description": "Seguimiento semana a semana, turnos y diario de recuerdos.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e3f4f8",
+  "theme_color": "#5da9bc",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='110' fill='%235da9bc'/><text y='360' font-size='320' x='85'>👣</text></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

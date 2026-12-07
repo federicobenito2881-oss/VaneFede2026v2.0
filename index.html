@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#5da9bc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vane & Fede">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235da9bc'/><text y='.9em' font-size='70' x='14'>👣</text></svg>">
+  <title>Vane & Fede</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #5da9bc;
+      --primary-dark: #438a9c;
+      --secondary: #8bc9a3;
+      --accent: #f4a28c;
+      --bg-top: #e3f4f8;
+      --bg-bottom: #fdf8f2;
+      --text-main: #2b3a42;
+      --text-muted: #6c7f89;
+      --card-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      padding-bottom: calc(95px + env(safe-area-inset-bottom));
+      color: var(--text-main);
+    }
+
+    header {
+      background: linear-gradient(135deg, #5da9bc 0%, #7ec4b6 100%);
+      color: #fff;
+      text-align: center;
+      padding: calc(28px + env(safe-area-inset-top)) 20px 32px;
+      border-bottom-left-radius: 34px;
+      border-bottom-right-radius: 34px;
+      box-shadow: 0 10px 25px rgba(93, 169, 188, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+    }
+    header h1 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .container { max-width: 540px; margin: 0 auto; padding: 6px 14px; }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin: 14px 0;
+      padding: 20px;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(43, 58, 66, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .page { display: none; animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    .active { display: block; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-week {
+      text-align: center;
+      padding: 8px 0;
+    }
+    .heart-pulse {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe5ec, #fff0f3);
+      font-size: 34px;
+      margin: 8px 0;
+      box-shadow: 0 6px 16px rgba(244, 162, 140, 0.25);
+      animation: beat 1.3s infinite ease-in-out;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    .week-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0;
+    }
+    .trimester-pill {
+      display: inline-block;
+      background: #e6f4f1;
+      color: #2d7a6d;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #f6fafb;
+      padding: 12px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .stat-box small { display: block; color: var(--text-muted); font-size: 0.78rem; font-weight: 700; }
+    .stat-box strong { display: block; color: var(--primary-dark); font-size: 1.05rem; margin-top: 2px; }
+
+    .progress {
+      height: 24px;
+      background: #e5eff2;
+      border-radius: 99px;
+      overflow: hidden;
+      padding: 3px;
+    }
+    .bar {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      line-height: 18px;
+      text-align: center;
+      transition: width 0.6s ease;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 4px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #dce6ea;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { min-height: 90px; resize: vertical; }
+
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(93, 169, 188, 0.3);
+    }
+    .btn-soft {
+      background: linear-gradient(135deg, #fdf0ec, #e8f5f7);
+      color: var(--primary-dark);
+      border: 1px solid #d8ebef;
+    }
+    .btn-del {
+      background: transparent;
+      color: #d9534f;
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 0 0;
+      cursor: pointer;
+    }
+    .btn-share-inline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px 0 0;
+      cursor: pointer;
+    }
+
+    .rec-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef3f5;
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); margin: 0; }
+    .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+
+    #installBanner {
+      display: none;
+      background: #2b3a42;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 20px;
+      margin: 12px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #installBanner button {
+      background: var(--secondary);
+      color: #1e352f;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Modal Vista Previa Animada del Estado */
+    .story-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 38, 45, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 250;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .story-modal.open { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .story-preview-wrap {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .story-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 72vh;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #bfe7f3 0%, #d8f3e5 34%, #ffe5d9 68%, #f3e5f8 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+
+    .story-card-inner {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 24px;
+      padding: 22px 18px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(67, 138, 156, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+    }
+    .story-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #438a9c;
+      margin-bottom: 8px;
+    }
+    .story-pill {
+      display: inline-block;
+      background: linear-gradient(90deg, #e3f4f8, #fcebe6);
+      color: #367382;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .story-photo {
+      width: 100%;
+      max-height: 155px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .story-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #2b3a42;
+      margin: 4px 0;
+    }
+    .story-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #5da9bc;
+      margin-bottom: 8px;
+    }
+    .story-body {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: #4a5d66;
+      margin: 6px 0 12px;
+    }
+    .story-footer {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #8aa0aa;
+    }
+
+    /* Elementos flotantes animados en la vista previa */
+    .floater {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUpDown 4.5s ease-in-out infinite;
+    }
+    .floater.slow { animation-duration: 6s; }
+    .floater.fast { animation-duration: 3.6s; }
+    .floater.twinkle { animation: twinkleStar 2.6s ease-in-out infinite; }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-14px) rotate(5deg); }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.25) rotate(15deg); opacity: 1; }
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .modal-actions button { margin-top: 0; }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+      z-index: 100;
+    }
+    .nav button {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    .nav button span { font-size: 1.3rem; transition: transform 0.2s; }
+    .nav button.active-nav { color: var(--primary-dark); background: #eaf5f8; }
+    .nav button.active-nav span { transform: translateY(-2px); }
+
+    .print-only { display: none; }
+    @media print {
+      body { background: #fff !important; padding: 0; }
+      .nav, .no-print, .btn, .btn-del, .btn-share-inline, #installBanner, .story-modal { display: none !important; }
+      .page { display: block !important; }
+      .print-only { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #d7e4e8; break-inside: avoid; }
+      header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>👣 Vane & Fede</h1>
+    <p>Nuestra aventura comienza</p>
+  </header>
+
+  <div class="container">
+    <div id="installBanner">
+      <div style="font-size:0.88rem;"><strong>📲 Instalar App</strong><br>Agregala a tu pantalla de inicio</div>
+      <button id="btnInstall">Instalar</button>
+    </div>
+
+    <div id="inicio" class="page active">
+      <div id="home"></div>
+      <div class="card no-print">
+        <h3>⚙️ Configurar fecha</h3>
+        <label for="fum">Fecha de Última Menstruación (FUM)</label>
+        <input type="date" id="fum">
+        <button class="btn btn-primary" onclick="saveFum()">Guardar fecha</button>
+      </div>
+    </div>
+
+    <div id="agenda" class="page">
+      <div class="card no-print">
+        <h3>📅 Agendar control o eco</h3>
+        <label for="ft">Fecha</label>
+        <input type="date" id="ft">
+        <label for="mt">Motivo / Médico</label>
+        <input id="mt" placeholder="Ej: Ecografía obstétrica, Análisis...">
+        <button class="btn btn-primary" onclick="addTurno()">Guardar turno</button>
+      </div>
+      <h3 class="print-only">📅 Controles y Ecografías</h3>
+      <div id="turnos"></div>
+    </div>
+
+    <div id="diario" class="page">
+      <div class="card no-print">
+        <h3>❤️ Nuevo recuerdo</h3>
+        <label for="estado">¿Cómo están hoy?</label>
+        <select id="estado">
+          <option>😀 Felices y emocionados</option>
+          <option>🥹 Sensibles</option>
+          <option>😌 Tranquilos</option>
+          <option>😴 Con mucho sueño</option>
+          <option>🤢 Con náuseas</option>
+        </select>
+        <label for="rec">Nota del día</label>
+        <textarea id="rec" placeholder="Escriban lo que quieran guardar para siempre..."></textarea>
+        <label for="foto">Sumar una foto (eco, panza, momento)</label>
+        <input type="file" id="foto" accept="image/*">
+        <button class="btn btn-primary" onclick="addRec()">Guardar recuerdo</button>
+      </div>
+      <h3 class="print-only">❤️ Nuestro Diario</h3>
+      <div id="recs"></div>
+    </div>
+
+    <div id="bolso" class="page no-print">
+      <div class="card">
+        <h3>🎒 Lista para el sanatorio</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0;">Tilden lo que ya tienen preparado.</p>
+        <div id="checklist"></div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <input id="nuevoItem" placeholder="Agregar otro ítem..." style="margin:0;">
+          <button class="btn btn-primary" style="width:auto; margin:0; padding:0 18px;" onclick="addItemBolso()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pdf" class="page no-print">
+      <div class="card">
+        <h3>📖 Libro de Recuerdos</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted);">Exportá toda la historia (semanas, controles, fotos y notas) en formato PDF listo para guardar o imprimir.</p>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Crear Libro PDF</button>
+      </div>
+      <div class="card">
+        <h3>💾 Copia de seguridad</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted);">Guardá un archivo con todos sus recuerdos en el teléfono o Google Drive.</p>
+        <button class="btn btn-soft" onclick="exportBackup()">⬇️ Descargar respaldo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VISTA PREVIA ANIMADA PARA ESTADO / HISTORIA -->
+  <div id="storyModal" class="story-modal no-print" onclick="if(event.target===this) closeStoryModal()">
+    <div class="story-preview-wrap">
+      <div class="story-stage" id="storyStage">
+        <!-- Globos, corazones y estrellitas animados -->
+        <div class="floater" style="top:14px; left:18px; font-size:32px;">🎈</div>
+        <div class="floater slow" style="top:18px; right:22px; font-size:28px;">🎈</div>
+        <div class="floater twinkle" style="top:54px; left:46%; font-size:20px;">✨</div>
+        <div class="floater fast" style="top:22%; left:10px; font-size:22px;">💖</div>
+        <div class="floater slow" style="top:26%; right:12px; font-size:22px;">💛</div>
+        <div class="floater twinkle" style="bottom:24%; left:14px; font-size:22px;">⭐</div>
+        <div class="floater fast" style="bottom:22%; right:14px; font-size:24px;">💕</div>
+        <div class="floater slow" style="bottom:14px; left:24px; font-size:30px;">🎈</div>
+        <div class="floater" style="bottom:16px; right:24px; font-size:26px;">💗</div>
+        <div class="floater twinkle" style="bottom:28px; left:48%; font-size:20px;">✨</div>
+
+        <div class="story-card-inner" id="storyPreviewContent"></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn" style="background:rgba(255,255,255,0.2); color:#fff; flex:1;" onclick="closeStoryModal()">Cerrar</button>
+        <button class="btn btn-primary" style="flex:2;" id="btnConfirmShare">📲 Compartir ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button id="btn-inicio" class="active-nav" onclick="show('inicio')"><span>🏠</span>Inicio</button>
+    <button id="btn-agenda" onclick="show('agenda')"><span>📅</span>Turnos</button>
+    <button id="btn-diario" onclick="show('diario')"><span>❤️</span>Diario</button>
+    <button id="btn-bolso" onclick="show('bolso')"><span>🎒</span>Bolso</button>
+    <button id="btn-pdf" onclick="show('pdf')"><span>📖</span>Libro</button>
+  </nav>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'flex';
+    });
+    document.getElementById('btnInstall').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+
+    const frases = [
+      'Cada día que pasa una nueva historia comienza.',
+      'Todavía no conocemos tu carita, pero ya ocupás el lugar más grande de nuestras vidas.',
+      'Los mejores abrazos están cada vez más cerca.',
+      'Dos corazones latiendo al mismo ritmo.',
+      'Qué lindo caminar esta aventura juntos.'
+    ];
+
+    const hitos = [
+      { max: 4, tam: 'Semillita de amapola 🌱', txt: 'Comienza la implantación y el inicio de esta gran aventura.' },
+      { max: 8, tam: 'Frambuesa 🫐', txt: 'Su corazoncito ya late con fuerza y empiezan a formarse sus bracitos.' },
+      { max: 13, tam: 'Limón 🍋', txt: 'Fin del primer trimestre: ya tiene todos sus órganos principales formados.' },
+      { max: 18, tam: 'Palta 🥑', txt: '¡Ya puede escuchar los sonidos del exterior y la voz de Vane y Fede!' },
+      { max: 24, tam: 'Choclo 🌽', txt: 'Sus movimientos se sienten cada vez más claros y practica gestos con su carita.' },
+      { max: 30, tam: 'Zapallo 🎃', txt: 'Abre y cierra los ojitos, y responde a las caricias en la panza.' },
+      { max: 36, tam: 'Melón 🍈', txt: 'Gana peso rápidamente y sus pulmones terminan de madurar.' },
+      { max: 42, tam: 'Sandía 🍉', txt: '¡Recta final! Ya está listo para salir a conocerlos.' }
+    ];
+
+    const bolsoDefault = [
+      'DNI de ambos y carnet de obra social',
+      'Carpeta con estudios y ecografías',
+      '3 mudas completas para el bebé (body, ranita, gorrito, medias)',
+      'Pañales tamaño RN y óleo calcáreo / algodón',
+      'Manta recibidora',
+      'Camisones / ropa cómoda para mamá y pantuflas',
+      'Artículos de higiene personal y cargador de celular'
+    ];
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateAR(str) {
+      if (!str) return '';
+      const [y, m, d] = str.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function show(p) {
+      document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active-nav'));
+      document.getElementById(p).classList.add('active');
+      document.getElementById('btn-' + p).classList.add('active-nav');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveFum() {
+      const v = document.getElementById('fum').value;
+      if (!v) return;
+      localStorage.setItem('vf_fum', v);
+      render();
+    }
+
+    function render() {
+      const v = localStorage.getItem('vf_fum');
+      const home = document.getElementById('home');
+      if (!v) {
+        home.innerHTML = `<div class="card"><h3>👋 ¡Bienvenidos!</h3><p style="color:var(--text-muted)">Carguen la Fecha de Última Menstruación abajo para empezar a seguir el crecimiento semana a semana.</p></div>`;
+        return;
+      }
+      document.getElementById('fum').value = v;
+
+      const fumDate = parseLocalDate(v);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diffDays = Math.max(0, Math.floor((today - fumDate) / 86400000));
+      const semanas = Math.floor(diffDays / 7);
+      const diasExtra = diffDays % 7;
+      const pct = Math.min(100, Math.max(0, (diffDays / 280) * 100));
+      const trimestre = semanas < 14 ? '1.º Trimestre' : (semanas < 28 ? '2.º Trimestre' : '3.º Trimestre');
+
+      const fppDate = new Date(fumDate);
+      fppDate.setDate(fppDate.getDate() + 280);
+      const fppStr = fppDate.toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      const saludo = now.getHours() < 13 ? '☀️ Buenos días' : (now.getHours() < 20 ? '🌤️ Buenas tardes' : '🌙 Buenas noches');
+      const hito = hitos.find(h => semanas <= h.max) || hitos[hitos.length - 1];
+
+      home.innerHTML = `
+        <div class="card hero-week">
+          <div style="font-weight:700; color:var(--text-muted);">${saludo}, Vane y Fede</div>
+          <div class="heart-pulse">❤️</div>
+          <div><span class="trimester-pill">${trimestre}</span></div>
+          <div class="week-title">Semana ${semanas} + ${diasExtra}d</div>
+          <div class="stats-grid">
+            <div class="stat-box"><small>FALTAN</small><strong>${Math.max(0, 280 - diffDays)} días</strong></div>
+            <div class="stat-box"><small>FECHA PROBABLE</small><strong>${fppStr}</strong></div>
+          </div>
+          <div class="progress"><div class="bar" style="width:${pct}%">${pct.toFixed(0)}%</div></div>
+          <button class="btn btn-soft no-print" style="margin-top:14px;" onclick="shareSemana()">🎈 Compartir semana en Estado / Historia</button>
+        </div>
+        <div class="card">
+          <h3>🧬 Tamaño: ${hito.tam}</h3>
+          <p style="margin:0; line-height:1.5;">${hito.txt}</p>
+        </div>
+        <div class="card">
+          <h3>💖 Pensamiento de la semana</h3>
+          <p style="margin:0; font-style:italic; color:var(--text-muted);">"${frases[semanas % frases.length]}"</p>
+        </div>
+      `;
+    }
+
+    function addTurno() {
+      const f = document.getElementById('ft').value;
+      const m = document.getElementById('mt').value.trim();
+      if (!f || !m) return;
+      const t = JSON.parse(localStorage.getItem('vf_turnos') || '[]');
+      t.push({ f, m });
+      t.sort((a, b) => a.f.localeCompare(b.f));
+      localStorage.setItem('vf_turnos', JSON.stringify(t));
+      document.getElementById('mt').value = '';
+      loadT();
+    }
+
+    function loadT() {
+      const list = JSON.parse(localStorage.getItem('vf_turnos') || '[]');
+      const container = document.getElementById('turnos');
+      if (!list.length) {
+        container.innerHTML = `<div class="card"><p style="color:var(--text-muted); margin:0;">No hay turnos agendados todavía.</p></div>`;
+        return;
+      }
+      container.innerHTML = list.map((x, i) => `
+        <div class="card">
+          <div class="meta-row"><span>📅 ${formatDateAR(x.f)}</span></div>
+          <div style="font-weight:700; font-size:1.05rem;">${x.m}</div>
+          <button class="btn-del no-print" onclick="delT(${i})">🗑 Eliminar turno</button>
+        </div>
+      `).join('');
+    }
+
+    function delT(i) {
+      const t = JSON.parse(localStorage.getItem('vf_turnos') || '[]');
+      t.splice(i, 1);
+      localStorage.setItem('vf_turnos', JSON.stringify(t));
+      loadT();
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 800;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function addRec() {
+      const e = document.getElementById('estado').value;
+      const t = document.getElementById('rec').value.trim();
+      const fileInput = document.getElementById('foto');
+      if (!t && !fileInput.files.length) return;
+
+      let imgData = null;
+      if (fileInput.files.length) {
+        imgData = await compressImage(fileInput.files[0]);
+      }
+
+      const fechaHoy = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const a = JSON.parse(localStorage.getItem('vf_recs') || '[]');
+      a.unshift({ e, t, fecha: fechaHoy, img: imgData });
+      localStorage.setItem('vf_recs', JSON.stringify(a));
+
+      document.getElementById('rec').value = '';
+      fileInput.value = '';
+      loadR();
+    }
+
+    function loadR() {
+      const list = JSON.parse(localStorage.getItem('vf_recs') || '[]');
+      const container = document.getElementById('recs');
+      if (!list.length) {
+        container.innerHTML = `<div class="card"><p style="color:var(--text-muted); margin:0;">Escriban o suban una foto para su primer recuerdo.</p></div>`;
+        return;
+      }
+      container.innerHTML = list.map((x, i) => `
+        <div class="card">
+          <div class="meta-row"><span>${x.e}</span><span>${x.fecha || ''}</span></div>
+          ${x.t ? `<p style="margin:6px 0; line-height:1.5; white-space:pre-line;">${x.t}</p>` : ''}
+          ${x.img ? `<img class="rec-img" src="${x.img}" alt="Recuerdo">` : ''}
+          <div style="margin-top:6px;">
+            <button class="btn-share-inline no-print" onclick="shareRecuerdo(${i})">🎈 Compartir en Estado</button>
+            <button class="btn-del no-print" onclick="delR(${i})">🗑 Eliminar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function delR(i) {
+      const a = JSON.parse(localStorage.getItem('vf_recs') || '[]');
+      a.splice(i, 1);
+      localStorage.setItem('vf_recs', JSON.stringify(a));
+      loadR();
+    }
+
+    function getBolso() {
+      const saved = localStorage.getItem('vf_bolso');
+      if (saved) return JSON.parse(saved);
+      const init = bolsoDefault.map(txt => ({ txt, done: false }));
+      localStorage.setItem('vf_bolso', JSON.stringify(init));
+      return init;
+    }
+
+    function loadBolso() {
+      const items = getBolso();
+      document.getElementById('checklist').innerHTML = items.map((item, i) => `
+        <label class="check-item ${item.done ? 'done' : ''}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleBolso(${i})">
+          <span>${item.txt}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleBolso(i) {
+      const items = getBolso();
+      items[i].done = !items[i].done;
+      localStorage.setItem('vf_bolso', JSON.stringify(items));
+      loadBolso();
+    }
+
+    function addItemBolso() {
+      const inp = document.getElementById('nuevoItem');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const items = getBolso();
+      items.push({ txt, done: false });
+      localStorage.setItem('vf_bolso', JSON.stringify(items));
+      inp.value = '';
+      loadBolso();
+    }
+
+    function exportBackup() {
+      const data = {
+        fum: localStorage.getItem('vf_fum'),
+        turnos: JSON.parse(localStorage.getItem('vf_turnos') || '[]'),
+        recuerdos: JSON.parse(localStorage.getItem('vf_recs') || '[]'),
+        bolso: getBolso()
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'respaldo-vane-fede.json';
+      a.click();
+    }
+
+    // --- DIBUJO DE ILUSTRACIONES DELICADAS EN CANVAS (GLOBOS, CORAZONES, ESTRELLITAS) ---
+    function drawBalloon(ctx, x, y, r, color, stringLen) {
+      ctx.save();
+      // Hilo ondulado suave
+      ctx.strokeStyle = 'rgba(120, 140, 150, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(x, y + r * 1.15);
+      ctx.quadraticCurveTo(x - 14, y + r * 1.15 + stringLen * 0.5, x + 6, y + r * 1.15 + stringLen);
+      ctx.stroke();
+
+      // Nudo inferior
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x, y + r * 1.12);
+      ctx.lineTo(x - 8, y + r * 1.24);
+      ctx.lineTo(x + 8, y + r * 1.24);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cuerpo ovalado del globo
+      ctx.beginPath();
+      ctx.ellipse(x, y, r * 0.88, r * 1.12, 0, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+
+      // Brillo pastel delicado
+      ctx.beginPath();
+      ctx.ellipse(x - r * 0.3, y - r * 0.35, r * 0.16, r * 0.34, -0.35, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHeart(ctx, x, y, size, color, angle = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSparkleStar(ctx, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI / 2);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+
+    async function drawStoryCard({ badge, titulo, subtitulo, cuerpo, fotoSrc }) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1920;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo multicolor pastel delicado (celeste -> menta -> durazno -> lavanda suave)
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, '#bfe7f3');
+      grad.addColorStop(0.35, '#d9f4e6');
+      grad.addColorStop(0.7, '#ffe6db');
+      grad.addColorStop(1, '#f4e6fa');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1920);
+
+      // Destellos suaves de luz de fondo
+      const glows = [
+        { x: 180, y: 240, r: 220, c: 'rgba(255, 255, 255, 0.45)' },
+        { x: 920, y: 420, r: 260, c: 'rgba(255, 232, 214, 0.5)' },
+        { x: 200, y: 1620, r: 250, c: 'rgba(216, 243, 229, 0.5)' },
+        { x: 880, y: 1700, r: 220, c: 'rgba(255, 255, 255, 0.45)' }
+      ];
+      glows.forEach(g => {
+        const rg = ctx.createRadialGradient(g.x, g.y, 10, g.x, g.y, g.r);
+        rg.addColorStop(0, g.c);
+        rg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Globos pastel alrededor de la tarjeta
+      drawBalloon(ctx, 135, 165, 58, 'rgba(244, 162, 140, 0.85)', 115);
+      drawBalloon(ctx, 235, 125, 46, 'rgba(139, 201, 163, 0.85)', 105);
+      drawBalloon(ctx, 935, 155, 56, 'rgba(126, 196, 214, 0.85)', 120);
+      drawBalloon(ctx, 845, 118, 42, 'rgba(247, 209, 134, 0.88)', 95);
+      drawBalloon(ctx, 145, 1730, 52, 'rgba(205, 174, 232, 0.82)', 95);
+      drawBalloon(ctx, 930, 1745, 54, 'rgba(244, 162, 140, 0.82)', 90);
+
+      // Corazones delicados
+      drawHeart(ctx, 430, 110, 34, 'rgba(244, 143, 156, 0.8)', -0.2);
+      drawHeart(ctx, 650, 130, 28, 'rgba(247, 184, 134, 0.85)', 0.25);
+      drawHeart(ctx, 52, 680, 36, 'rgba(244, 143, 156, 0.72)', -0.25);
+      drawHeart(ctx, 1028, 920, 38, 'rgba(139, 201, 163, 0.8)', 0.22);
+      drawHeart(ctx, 540, 1765, 40, 'rgba(244, 143, 156, 0.85)', 0);
+
+      // Estrellitas luminosas
+      drawSparkleStar(ctx, 340, 165, 22, '#fff9d6');
+      drawSparkleStar(ctx, 755, 170, 24, '#ffffff');
+      drawSparkleStar(ctx, 55, 420, 20, '#ffffff');
+      drawSparkleStar(ctx, 1025, 560, 22, '#fff5cc');
+      drawSparkleStar(ctx, 55, 1280, 24, '#fff5cc');
+      drawSparkleStar(ctx, 1025, 1380, 20, '#ffffff');
+      drawSparkleStar(ctx, 355, 1785, 24, '#ffffff');
+      drawSparkleStar(ctx, 730, 1780, 22, '#fff9d6');
+
+      // Tarjeta central blanca translúcida
+      ctx.save();
+      ctx.shadowColor = 'rgba(67, 138, 156, 0.14)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 16;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+      ctx.beginPath();
+      ctx.roundRect(84, 255, 912, 1400, 52);
+      ctx.fill();
+      ctx.restore();
+
+      // Borde interior sutil
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(84, 255, 912, 1400, 52);
+      ctx.stroke();
+
+      // Firma Vane y Fede
+      ctx.fillStyle = '#438a9c';
+      ctx.font = 'bold 56px "Playfair Display", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('👣 Vane y Fede', 540, 360);
+
+      // Cápsula superior multicolor suave
+      const pillGrad = ctx.createLinearGradient(300, 405, 780, 475);
+      pillGrad.addColorStop(0, '#e3f4f8');
+      pillGrad.addColorStop(1, '#fcebe6');
+      ctx.fillStyle = pillGrad;
+      ctx.beginPath();
+      ctx.roundRect(290, 405, 500, 68, 34);
+      ctx.fill();
+
+      ctx.fillStyle = '#367382';
+      ctx.font = '800 30px Nunito, sans-serif';
+      ctx.fillText(badge, 540, 449);
+
+      let nextY = 565;
+
+      // Foto opcional
+      if (fotoSrc) {
+        await new Promise((res) => {
+          const img = new Image();
+          img.onload = () => {
+            const boxW = 790, boxH = 500, boxX = 145, boxY = 505;
+            ctx.save();
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 34);
+            ctx.clip();
+            const ratio = Math.max(boxW / img.width, boxH / img.height);
+            const w = img.width * ratio, h = img.height * ratio;
+            ctx.drawImage(img, boxX + (boxW - w) / 2, boxY + (boxH - h) / 2, w, h);
+            ctx.restore();
+            nextY = 1085;
+            res();
+          };
+          img.onerror = res;
+          img.src = fotoSrc;
+        });
+      }
+
+      // Título principal
+      ctx.fillStyle = '#2b3a42';
+      ctx.font = '800 72px Nunito, sans-serif';
+      ctx.fillText(titulo, 540, nextY);
+      nextY += 74;
+
+      if (subtitulo) {
+        ctx.fillStyle = '#5da9bc';
+        ctx.font = '700 38px Nunito, sans-serif';
+        ctx.fillText(subtitulo, 540, nextY);
+        nextY += 80;
+      }
+
+      // Texto multilínea
+      ctx.fillStyle = '#4a5d66';
+      ctx.font = '600 38px Nunito, sans-serif';
+      const words = (cuerpo || '').split(/\s+/);
+      let line = '';
+      const maxWidth = 780;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, 540, nextY);
+          line = word;
+          nextY += 54;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, 540, nextY);
+
+      // Pie de placa delicado
+      ctx.fillStyle = '#8aa0aa';
+      ctx.font = '700 30px Nunito, sans-serif';
+      ctx.fillText('✨ Cada día más cerca de abrazarte ✨', 540, 1590);
+
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), 'image/png'));
+    }
+
+    async function publishStoryBlob(blob, filename, text) {
+      const file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: 'Vane y Fede',
+          text
+        });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+    }
+
+    function openStoryModal({ badge, titulo, subtitulo, cuerpo, fotoSrc, filename, shareText }) {
+      const box = document.getElementById('storyPreviewContent');
+      box.innerHTML = `
+        <div class="story-brand">👣 Vane y Fede</div>
+        <div class="story-pill">${badge}</div>
+        ${fotoSrc ? `<img class="story-photo" src="${fotoSrc}" alt="Recuerdo">` : ''}
+        <div class="story-title">${titulo}</div>
+        ${subtitulo ? `<div class="story-sub">${subtitulo}</div>` : ''}
+        <div class="story-body">${cuerpo}</div>
+        <div class="story-footer">✨ Cada día más cerca de abrazarte ✨</div>
+      `;
+
+      const btn = document.getElementById('btnConfirmShare');
+      btn.onclick = async () => {
+        btn.textContent = 'Preparando imagen...';
+        btn.disabled = true;
+        try {
+          const blob = await drawStoryCard({ badge, titulo, subtitulo, cuerpo, fotoSrc });
+          await publishStoryBlob(blob, filename, shareText);
+        } finally {
+          btn.textContent = '📲 Compartir ahora';
+          btn.disabled = false;
+        }
+      };
+
+      document.getElementById('storyModal').classList.add('open');
+    }
+
+    function closeStoryModal() {
+      document.getElementById('storyModal').classList.remove('open');
+    }
+
+    function shareSemana() {
+      const v = localStorage.getItem('vf_fum');
+      if (!v) return;
+      const fumDate = parseLocalDate(v);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.max(0, Math.floor((today - fumDate) / 86400000));
+      const semanas = Math.floor(diffDays / 7);
+      const diasExtra = diffDays % 7;
+      const hito = hitos.find(h => semanas <= h.max) || hitos[hitos.length - 1];
+
+      const cuerpo = `Faltan ${Math.max(0, 280 - diffDays)} días para conocerlo. ${frases[semanas % frases.length]}`;
+      openStoryModal({
+        badge: 'NUESTRA DULCE ESPERA',
+        titulo: `Semana ${semanas} + ${diasExtra}d`,
+        subtitulo: `Tamaño: ${hito.tam}`,
+        cuerpo,
+        fotoSrc: null,
+        filename: `vane-y-fede-semana-${semanas}.png`,
+        shareText: `🎈 Semana ${semanas}+${diasExtra} — ${cuerpo} ✨ Vane y Fede`
+      });
+    }
+
+    function shareRecuerdo(i) {
+      const list = JSON.parse(localStorage.getItem('vf_recs') || '[]');
+      const item = list[i];
+      if (!item) return;
+
+      openStoryModal({
+        badge: item.fecha || 'NUESTRO DIARIO',
+        titulo: item.e,
+        subtitulo: '',
+        cuerpo: item.t || 'Un momento especial en nuestro camino.',
+        fotoSrc: item.img || null,
+        filename: `recuerdo-vane-y-fede-${i + 1}.png`,
+        shareText: `💖 ${item.t || 'Un recuerdo especial'} — Vane y Fede ✨`
+      });
+    }
+
+    render();
+    loadT();
+    loadR();
+    loadBolso();
+  </script>
+</body>
+</html>
